@@ -31,4 +31,7 @@ const PROYEK = [
   { judul:"Automation Playwright", status:"Direncanakan", tag:["Playwright"],
     isi:"Pengujian otomatis alur utama aplikasi.",
     logo:"", banner:"", detail:"", demo:"", kode:"" },
+  { judul:"Weighted-Risk-Prioritization-Analyzer", status:"Ongoing", tag:["Playwright"],
+    isi:"Pengujian otomatis alur utama aplikasi.",
+    logo:"", banner:"", detail:"", demo:"", kode:"" },
 ];
