@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Metrik QA: detail proyek | Software QC</title>
+<meta name="description" content="Masalah, rumus, dan 15 test case di balik Kalkulator Metrik QA.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalkulator Metrik QA: detail proyek | Software QC">
+<meta property="og:description" content="Masalah, rumus, dan 15 test case di balik Kalkulator Metrik QA.">
+<meta property="og:url" content="https://irfarid30.github.io/proyek-qa-metrics.html">
+<meta property="og:image" content="https://irfarid30.github.io/qa-metrics/banner.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||""}catch{}</script>
+</head>
+<body>
+<nav><div class="wrap"><b class="nama"></b>
+  <div><a href="index.html">Profil</a><a href="portofolio.html" aria-current="page">Portofolio</a><a href="kontak.html">Kontak</a>
+    <span class="tema"><button data-t="" style="--w:#2dd4bf" aria-label="Tema teal"></button><button data-t="ungu" style="--w:#b794f6" aria-label="Tema ungu"></button><button data-t="terang" style="--w:#2f55d4" aria-label="Tema terang"></button></span></div>
+</div></nav>
+<main class="wrap pendek">
+<section class="artikel">
+  <p><a href="portofolio.html" style="color:var(--accent)">← Portofolio</a></p>
+  <h1>Kalkulator Metrik QA</h1>
+  <p class="muted">Tool untuk menghitung empat metrik kualitas langsung di browser.</p>
+  <div class="btns"><a class="btn fill" href="qa-metrics/">Coba tool</a><a class="btn" href="https://github.com/irfarid30/irfarid30.github.io/tree/HEAD/qa-metrics">Lihat kode</a></div>
+  <h2>Masalah</h2>
+  <p>Metrik QA mudah salah dibaca kalau rumusnya tidak terlihat, dan mudah keliru saat pembaginya nol. Tool ini menampilkan hasil, rumus, dan artinya berdampingan.</p>
+  <h2>Rumus</h2>
+  <div class="tabel"><table><tr><th>Metrik</th><th>Rumus</th></tr>
+  <tr><td>DRE</td><td>bug sebelum rilis ÷ total bug × 100</td></tr>
+  <tr><td>Defect leakage</td><td>bug sesudah rilis ÷ total bug × 100</td></tr>
+  <tr><td>Defect density</td><td>total bug ÷ baris kode × 1.000</td></tr>
+  <tr><td>Pass rate</td><td>test lulus ÷ test dijalankan × 100</td></tr></table></div>
+  <p class="muted" style="margin-top:12px">Sebagian tim menghitung leakage terhadap bug sebelum rilis saja. Di sini pembaginya total bug, sehingga DRE dan leakage selalu berjumlah 100%.</p>
+  <h2>Risiko yang diuji</h2>
+  <ul><li><b>Pembagian dengan nol.</b> Hasil ditampilkan sebagai tanda strip beserta alasannya, bukan 0% atau NaN.</li>
+  <li><b>Format angka Indonesia.</b> <code>1.000</code> bisa berarti seribu atau satu, jadi ditolak dengan pesan yang jelas.</li>
+  <li><b>Nilai batas.</b> Diuji tepat di batas bawah, batas atas, dan satu angka di luarnya.</li></ul>
+  <h2>Test case</h2>
+  <div class="tabel"><table><tr><th>ID</th><th>Kondisi</th><th>Diharapkan</th><th>Hasil</th></tr><tr><td>TC-01</td><td>DRE, 45 bug sebelum dan 5 sesudah</td><td>90%</td><td class="ok">Lulus</td></tr><tr><td>TC-02</td><td>Leakage, 45 bug sebelum dan 5 sesudah</td><td>10%</td><td class="ok">Lulus</td></tr><tr><td>TC-03</td><td>Density, 50 bug dalam 20000 baris</td><td>2,5</td><td class="ok">Lulus</td></tr><tr><td>TC-04</td><td>Pass rate, 180 lulus dan 20 gagal</td><td>90%</td><td class="ok">Lulus</td></tr><tr><td>TC-05</td><td>DRE tanpa bug sama sekali</td><td>Tidak dihitung</td><td class="ok">Lulus</td></tr><tr><td>TC-06</td><td>Density dengan 0 baris kode</td><td>Tidak dihitung</td><td class="ok">Lulus</td></tr><tr><td>TC-07</td><td>Pass rate tanpa test dijalankan</td><td>Tidak dihitung</td><td class="ok">Lulus</td></tr><tr><td>TC-08</td><td>Semua bug lolos ke pengguna</td><td>DRE 0%</td><td class="ok">Lulus</td></tr><tr><td>TC-09</td><td>Isian kosong</td><td>Ditolak</td><td class="ok">Lulus</td></tr><tr><td>TC-10</td><td>Isian <code>-1</code></td><td>Ditolak</td><td class="ok">Lulus</td></tr><tr><td>TC-11</td><td>Isian <code>0</code> (batas bawah)</td><td>Diterima</td><td class="ok">Lulus</td></tr><tr><td>TC-12</td><td>Isian <code>999999999</code> (batas atas)</td><td>Diterima</td><td class="ok">Lulus</td></tr><tr><td>TC-13</td><td>Isian <code>1000000000</code> (di atas batas)</td><td>Ditolak</td><td class="ok">Lulus</td></tr><tr><td>TC-14</td><td>Isian <code>1.000</code></td><td>Ditolak</td><td class="ok">Lulus</td></tr><tr><td>TC-15</td><td>Isian <code>abc</code></td><td>Ditolak</td><td class="ok">Lulus</td></tr></table></div>
+  <p class="muted" style="margin-top:12px">Semua kasus tersedia sebagai unit test di <code>metrik.test.js</code> dan dijalankan dengan <code>node --test</code>.</p>
+  <h2>Keterbatasan</h2>
+  <p>Data tidak disimpan, dan tool ini belum membandingkan metrik antarrilis.</p>
+</section>
+</main>
+<footer class="muted">© <span id="tahun"></span> <span class="nama"></span></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

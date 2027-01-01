@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil | Software QC</title>
+<meta name="description" content="Portofolio Software Quality Control: tool pengujian dan dokumentasinya.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Profil | Software QC">
+<meta property="og:description" content="Portofolio Software Quality Control: tool pengujian dan dokumentasinya.">
+<meta property="og:url" content="https://irfarid30.github.io/">
+<meta property="og:image" content="https://irfarid30.github.io/qa-metrics/banner.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||""}catch{}</script>
+</head>
+<body>
+<nav><div class="wrap"><b class="nama"></b>
+  <div><a href="index.html" aria-current="page">Profil</a><a href="portofolio.html">Portofolio</a><a href="kontak.html">Kontak</a>
+    <span class="tema"><button data-t="" style="--w:#2dd4bf" aria-label="Tema teal"></button><button data-t="ungu" style="--w:#b794f6" aria-label="Tema ungu"></button><button data-t="terang" style="--w:#2f55d4" aria-label="Tema terang"></button></span></div>
+</div></nav>
+<main class="wrap">
+<section class="hero">
+    <div>
+      <p class="muted">Halo, saya</p>
+      <h1 class="nama"></h1>
+      <h1><span>Software QC</span></h1>
+      <p class="muted">Saya mencari bug sebelum pengguna menemukannya.</p>
+      <div class="btns">
+        <a class="btn fill" href="portofolio.html">Lihat Portofolio</a>
+        <a class="btn" id="cv" download>Unduh CV</a>
+      </div>
+    </div>
+    <div class="photo" id="foto">
+      <span class="init" id="inisial"></span>
+      <span class="badge b1">✓ test passed</span>
+      <span class="badge b2">🐞 bug found</span>
+    </div>
+  </section>
+
+  <section id="tentang">
+    <h2>Tentang Saya</h2>
+    <p class="muted" id="tentangTeks"></p>
+    <h2 style="margin-top:48px">Cara Saya Bekerja</h2>
+    <div class="flow">
+      <div><b>Analisis</b><p class="muted">Memahami kebutuhan dan risiko.</p></div>
+      <div><b>Rancang</b><p class="muted">Menyusun test plan dan test case.</p></div>
+      <div><b>Uji</b><p class="muted">Menjalankan pengujian dan mencatat hasilnya.</p></div>
+      <div><b>Laporkan</b><p class="muted">Mencatat bug dan rekomendasi rilis.</p></div>
+    </div>
+  </section>
+
+  <section id="keahlian"><h2>Keahlian</h2><div id="skill"></div></section>
+</main>
+<footer class="muted">© <span id="tahun"></span> <span class="nama"></span></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Metrik QA | Software QC</title>
+<meta name="description" content="Hitung DRE, defect leakage, defect density, dan pass rate.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalkulator Metrik QA | Software QC">
+<meta property="og:description" content="Hitung DRE, defect leakage, defect density, dan pass rate.">
+<meta property="og:url" content="https://irfarid30.github.io/qa-metrics/">
+<meta property="og:image" content="https://irfarid30.github.io/qa-metrics/banner.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||""}catch{}</script>
+</head>
+<body>
+<nav><div class="wrap"><b class="nama"></b>
+  <div><a href="../index.html">Profil</a><a href="../portofolio.html">Portofolio</a><a href="../kontak.html">Kontak</a>
+    <span class="tema"><button data-t="" style="--w:#2dd4bf" aria-label="Tema teal"></button><button data-t="ungu" style="--w:#b794f6" aria-label="Tema ungu"></button><button data-t="terang" style="--w:#2f55d4" aria-label="Tema terang"></button></span></div>
+</div></nav>
+<main class="wrap pendek">
+<section>
+  <h1 style="font-size:1.8rem">Kalkulator Metrik QA</h1>
+  <p class="muted" style="margin-bottom:26px">Angka awal hanya contoh. Hasil berubah saat kamu mengetik. <a href="../proyek-qa-metrics.html" style="color:var(--accent)">Cara tool ini diuji →</a></p>
+  <div class="alat"><form class="form" onsubmit="return false"><div><label for="sebelum">Bug ditemukan sebelum rilis</label><input id="sebelum" inputmode="numeric" autocomplete="off" value="45" aria-describedby="g-sebelum"><span class="galat" id="g-sebelum"></span></div><div><label for="sesudah">Bug ditemukan sesudah rilis</label><input id="sesudah" inputmode="numeric" autocomplete="off" value="5" aria-describedby="g-sesudah"><span class="galat" id="g-sesudah"></span></div><div><label for="baris">Jumlah baris kode</label><input id="baris" inputmode="numeric" autocomplete="off" value="20000" aria-describedby="g-baris"><span class="galat" id="g-baris"></span></div><div><label for="lulus">Test case lulus</label><input id="lulus" inputmode="numeric" autocomplete="off" value="180" aria-describedby="g-lulus"><span class="galat" id="g-lulus"></span></div><div><label for="gagal">Test case gagal</label><input id="gagal" inputmode="numeric" autocomplete="off" value="20" aria-describedby="g-gagal"><span class="galat" id="g-gagal"></span></div></form><div class="hasil" id="hasil" aria-live="polite"></div></div>
+</section>
+</main>
+<footer class="muted">© <span id="tahun"></span> <span class="nama"></span></footer>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+<script src="metrik.js"></script>
+<script src="tampilan.js"></script>
+</body>
+</html>
