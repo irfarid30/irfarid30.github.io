@@ -15,10 +15,23 @@
 <script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||""}catch{}</script>
 </head>
 <body>
-<nav><div class="wrap"><b class="nama"></b>
-  <div><a href="index.html" aria-current="page">Profil</a><a href="portofolio.html">Portofolio</a><a href="kontak.html">Kontak</a>
-    <span class="tema"><button data-t="" style="--w:#2dd4bf" aria-label="Tema teal"></button><button data-t="ungu" style="--w:#b794f6" aria-label="Tema ungu"></button><button data-t="terang" style="--w:#2f55d4" aria-label="Tema terang"></button></span></div>
-</div></nav>
+<aside class="sisi">
+  <div class="kepala">
+    <span class="avatar" aria-hidden="true"></span>
+    <b class="nama"></b>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="laci">Menu</button>
+  </div>
+  <div class="laci" id="laci">
+    <p class="status-kerja"></p>
+    <nav aria-label="Utama">
+      <a href="index.html" data-ikon="profil" aria-current="page">Profil</a>
+      <a href="portofolio.html" data-ikon="proyek">Portofolio</a>
+      <a href="kontak.html" data-ikon="kontak">Kontak</a>
+    </nav>
+    <div class="tema" role="group" aria-label="Tema"><button type="button" data-t="" style="--w:#2dd4bf" aria-label="Tema teal"></button><button type="button" data-t="ungu" style="--w:#b794f6" aria-label="Tema ungu"></button><button type="button" data-t="terang" style="--w:#2f55d4" aria-label="Tema terang"></button></div>
+    <button class="buka-palet" type="button" aria-haspopup="dialog">Palet perintah <kbd>Ctrl K</kbd></button>
+  </div>
+</aside>
 <main class="wrap">
 <section class="hero">
     <div>
@@ -50,7 +63,9 @@
     </div>
   </section>
 
-  <section id="keahlian"><h2>Keahlian</h2><div id="skill"></div></section>
+  <section id="karier"><h2>Karier</h2><ol class="linimasa" id="daftarKarier"></ol></section>
+
+  <section id="keahlian"><h2>Keahlian</h2><div class="saring" id="saringSkill"></div><div id="skill"></div></section>
 </main>
 <footer class="muted">© <span id="tahun"></span> <span class="nama"></span></footer>
 <script src="data.js"></script>
