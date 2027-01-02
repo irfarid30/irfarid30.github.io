@@ -18,6 +18,15 @@ const SKILL = {
   // "Tools": ["Git", "SQL"],
 };
 
+// Riwayat kerja, magang, atau organisasi; urutkan dari yang terbaru.
+// Bagian Karier baru muncul di web setelah ada isinya. Hapus tanda // untuk mengaktifkan.
+// mulai dan selesai ditulis "tahun-bulan"; selesai:"" berarti masih berjalan.
+const KARIER = [
+  // { posisi:"Software QC", tempat:"Nama Perusahaan", lokasi:"Jakarta", jenis:"Penuh waktu",
+  //   mulai:"2025-07", selesai:"",
+  //   poin:["Menyusun test case untuk modul pembayaran."] },
+];
+
 // status: "Selesai", "Dikerjakan", atau "Direncanakan"
 const PROYEK = [
   { judul:"Kalkulator Metrik QA", status:"Selesai", tag:["JavaScript","Unit Test"],
@@ -31,7 +40,7 @@ const PROYEK = [
   { judul:"Automation Playwright", status:"Direncanakan", tag:["Playwright"],
     isi:"Pengujian otomatis alur utama aplikasi.",
     logo:"", banner:"", detail:"", demo:"", kode:"" },
-  { judul:"Weighted-Risk-Prioritization-Analyzer", status:"Ongoing", tag:["Playwright"],
+  { judul:"Weighted-Risk-Prioritization-Analyzer", status:"Dikerjakan", tag:["Playwright"],
     isi:"Pengujian otomatis alur utama aplikasi.",
     logo:"", banner:"", detail:"", demo:"", kode:"" },
 ];
