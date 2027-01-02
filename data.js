@@ -1,6 +1,6 @@
 // ===== DATA PORTOFOLIO: CUKUP UBAH FILE INI =====
 // Nilai yang dikosongkan ("") otomatis tidak ditampilkan di web.
-const NAMA = "irfarid30";          // ganti dengan nama lengkapmu
+const NAMA = "Irfan Farid";
 const USERNAME = "irfarid30";
 const EMAIL = "";                  // contoh: "nama@gmail.com"
 const LINKEDIN = "";               // link profil LinkedIn
