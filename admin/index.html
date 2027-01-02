@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Skrip hanya dari situs ini, dan data hanya boleh dikirim ke api.github.com. Hash berlaku untuk skrip tema di bawah. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'sha256-4mS2is/vlR2GfiPrpSP0rVhHHSsfI84++UEpOdQ73O0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'self'; object-src 'none'">
+<title>Admin | Software QC</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="admin.css">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||""}catch{}</script>
+</head>
+<body>
+<aside class="sisi">
+  <div class="kepala">
+    <span class="avatar" aria-hidden="true"></span>
+    <b class="nama"></b>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="laci">Menu</button>
+  </div>
+  <div class="laci" id="laci">
+    <p class="status-kerja"></p>
+    <nav aria-label="Utama">
+      <a href="../index.html" data-ikon="profil">Profil</a>
+      <a href="../portofolio.html" data-ikon="proyek">Portofolio</a>
+      <a href="../kontak.html" data-ikon="kontak">Kontak</a>
+    </nav>
+    <div class="tema" role="group" aria-label="Tema"><button type="button" data-t="" style="--w:#2dd4bf" aria-label="Tema teal"></button><button type="button" data-t="ungu" style="--w:#b794f6" aria-label="Tema ungu"></button><button type="button" data-t="terang" style="--w:#2f55d4" aria-label="Tema terang"></button></div>
+    <button class="buka-palet" type="button" aria-haspopup="dialog">Palet perintah <kbd>Ctrl K</kbd></button>
+  </div>
+</aside>
+<main class="wrap pendek">
+<div id="isiAdmin">
+  <section>
+    <h1>Kelola isi CV</h1>
+    <p class="muted">Isian yang dikosongkan tidak ditampilkan di situs. Semua yang disimpan di sini bisa dilihat siapa saja.</p>
+    <form class="kotak-masuk" id="masuk">
+      <div><label for="token">Token GitHub</label>
+      <div class="sebaris"><input id="token" type="password" autocomplete="current-password" spellcheck="false"><button class="btn fill">Hubungkan</button></div></div>
+      <p class="muted">Token diperlukan untuk menyimpan. Token tidak disimpan dan hilang saat halaman ditutup.</p>
+      <details><summary>Cara membuat token</summary><ol>
+        <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">halaman token baru di GitHub</a>.</li>
+        <li>Isi nama dan masa berlaku, misalnya 90 hari.</li>
+        <li>Di Repository access, pilih Only select repositories, lalu irfarid30.github.io saja.</li>
+        <li>Di Permissions, atur Contents menjadi Read and write.</li>
+        <li>Buat token, lalu simpan di pengelola kata sandi.</li></ol></details>
+    </form>
+    <div class="kotak-masuk sebaris" id="terhubung" hidden><span>Terhubung ke GitHub.</span><button class="btn" id="keluar" type="button">Putuskan</button></div>
+  </section>
+  <div id="formulir"></div>
+</div>
+<div class="bilah">
+  <p id="pesan" role="status"></p>
+  <button class="btn" id="lihat" type="button">Pratinjau</button>
+  <button class="btn" id="unduh" type="button">Unduh data.js</button>
+  <button class="btn fill" id="simpan" type="button" hidden>Simpan ke GitHub</button>
+</div>
+<dialog id="pratinjau" aria-label="Pratinjau">
+  <div class="sebaris"><label for="halaman">Halaman</label><select id="halaman"><option value="index.html">Profil</option><option value="portofolio.html">Portofolio</option><option value="kontak.html">Kontak</option></select><button class="btn" id="tutup" type="button">Tutup</button></div>
+  <div id="bingkai"></div>
+</dialog>
+</main>
+<footer class="muted">© <span id="tahun"></span> <span class="nama"></span></footer>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+<script src="data-situs.js"></script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
