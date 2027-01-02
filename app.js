@@ -82,34 +82,52 @@ function gantiTema(t) {
 }
 tombolTema.forEach(b => b.onclick = () => gantiTema(b.dataset.t));
 
-// karier; bagian dihapus jika datanya kosong
+// karier, pendidikan, dan sertifikat; bagian dihapus jika datanya kosong
 const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+const pecah = s => s.split("-").map(Number);
 const namaBulan = ([tahun, bulan]) => `${BULAN[bulan - 1]} ${tahun}`;
-function masaKerja(mulai, selesai) {
-  const a = mulai.split("-").map(Number);
+const rentang = (mulai, selesai) => `${namaBulan(pecah(mulai))} – ${selesai ? namaBulan(pecah(selesai)) : "sekarang"}`;
+function lama(mulai, selesai) {
   const kini = new Date();
-  const b = selesai ? selesai.split("-").map(Number) : [kini.getFullYear(), kini.getMonth() + 1];
+  const a = pecah(mulai), b = selesai ? pecah(selesai) : [kini.getFullYear(), kini.getMonth() + 1];
   const total = (b[0] - a[0]) * 12 + b[1] - a[1] + 1; // bulan awal dan akhir ikut dihitung
-  const lama = [[Math.floor(total / 12), "tahun"], [total % 12, "bulan"]].filter(([n]) => n).map(x => x.join(" ")).join(" ");
-  return `${namaBulan(a)} – ${selesai ? namaBulan(b) : "sekarang"} (${lama})`;
+  return [[Math.floor(total / 12), "tahun"], [total % 12, "bulan"]].filter(([n]) => n).map(x => x.join(" ")).join(" ");
 }
-if ($("karier")) {
-  if (!KARIER.length) $("karier").remove();
-  else KARIER.forEach(k => {
-    const li = el("li");
-    li.append(
-      el("h3", { textContent:k.posisi }),
-      el("p", { textContent:[k.tempat, k.lokasi].filter(Boolean).join(", ") }),
-      el("p", { className:"muted", textContent:[masaKerja(k.mulai, k.selesai), k.jenis].filter(Boolean).join(" · ") }));
-    if (k.poin?.length) {
-      const rinci = el("details"), ul = el("ul");
-      ul.append(...k.poin.map(p => el("li", { textContent:p })));
-      rinci.append(el("summary", { textContent:"Lihat detail" }), ul);
-      li.append(rinci);
-    }
-    $("daftarKarier").append(li);
-  });
+function isiBagian(id, wadah, daftar, buat) {
+  if (!$(id)) return;
+  if (daftar.length) $(wadah).append(...daftar.map(buat));
+  else $(id).remove();
 }
+function butirLinimasa(judul, k, waktu) {
+  const li = el("li");
+  li.append(
+    el("h3", { textContent:judul }),
+    el("p", { textContent:[k.tempat, k.lokasi].filter(Boolean).join(", ") }),
+    el("p", { className:"muted", textContent:[waktu, k.jenis].filter(Boolean).join(" · ") }));
+  if (k.poin?.length) {
+    const rinci = el("details"), ul = el("ul");
+    ul.append(...k.poin.map(p => el("li", { textContent:p })));
+    rinci.append(el("summary", { textContent:"Lihat detail" }), ul);
+    li.append(rinci);
+  }
+  return li;
+}
+isiBagian("karier", "daftarKarier", KARIER, k =>
+  butirLinimasa(k.posisi, k, `${rentang(k.mulai, k.selesai)} (${lama(k.mulai, k.selesai)})`));
+// typeof: data.js versi lama di cache browser belum punya dua bagian ini
+isiBagian("pendidikan", "daftarPendidikan", typeof PENDIDIKAN === "undefined" ? [] : PENDIDIKAN, k =>
+  butirLinimasa(k.program, k, rentang(k.mulai, k.selesai)));
+isiBagian("sertifikat", "daftarSertifikat", typeof SERTIFIKAT === "undefined" ? [] : SERTIFIKAT, s => {
+  const kartu = el("article", { className:"card" });
+  kartu.append(el("h3", { textContent:s.nama }),
+    el("p", { className:"muted", textContent:[s.penerbit, s.tanggal && namaBulan(pecah(s.tanggal))].filter(Boolean).join(" · ") }));
+  if (s.tautan) {
+    const links = el("div", { className:"links" });
+    links.append(el("a", { href:s.tautan, textContent:"Lihat bukti →", ariaLabel:"Lihat bukti " + s.nama }));
+    kartu.append(links);
+  }
+  return kartu;
+});
 
 // satu baris tombol filter; pilihan "" berarti semua
 function barisFilter(wadah, label, pilihan, saatPilih) {

@@ -1,4 +1,5 @@
-// ===== DATA PORTOFOLIO: CUKUP UBAH FILE INI =====
+// ===== DATA PORTOFOLIO =====
+// Bisa diubah lewat halaman /admin/ atau langsung di file ini.
 // Nilai yang dikosongkan ("") otomatis tidak ditampilkan di web.
 const NAMA = "Irfan Farid";
 const USERNAME = "irfarid30";
@@ -9,6 +10,15 @@ const STATUS = "";                 // contoh: "Terbuka untuk peluang kerja baru"
 const FOTO = "";                   // contoh: "foto.jpg"
 const CV = "";                     // contoh: "cv.pdf"
 const TENTANG = "Saya bekerja sebagai Software Quality Control. Di sini saya mengumpulkan tool pengujian yang saya buat, lengkap dengan cara saya mengujinya.";
+
+// Formatnya sama dengan KARIER, tetapi memakai "program" dan tanpa "jenis".
+const PENDIDIKAN = [
+  // { program:"S1 Teknik Informatika", tempat:"Nama Kampus", lokasi:"Jakarta", mulai:"2019-08", selesai:"2023-07", poin:[] },
+];
+
+const SERTIFIKAT = [
+  // { nama:"Nama Sertifikat", penerbit:"Nama Penerbit", tanggal:"2025-07", tautan:"https://..." },
+];
 
 // Tulis hanya yang benar-benar dikuasai. Hapus tanda // untuk mengaktifkan.
 const SKILL = {

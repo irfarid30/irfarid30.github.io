@@ -131,6 +131,8 @@
   .linimasa summary{cursor:pointer;color:var(--accent);font-weight:600;width:fit-content;margin-top:6px}
   .linimasa ul{margin:8px 0 0 20px}
 
+  #daftarSertifikat h3{font-size:1.05rem}
+
   /* palet perintah */
   .palet{width:min(560px,calc(100vw - 32px));margin:12vh auto auto;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);overflow:hidden}
   .palet::backdrop{background:rgba(0,0,0,.6)}
